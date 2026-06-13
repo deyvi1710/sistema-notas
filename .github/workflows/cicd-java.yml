@@ -1,0 +1,36 @@
+name: CI/CD Java - Sistema de Notas
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compilar el proyecto
+        run: mvn compile
+
+      - name: Ejecutar pruebas unitarias
+        run: mvn test
+
+      - name: Generar archivo .jar
+        run: mvn package -DskipTests
+
+      - name: Publicar el .jar como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: sistema-notas
+          path: target/sistema-notas.jar
